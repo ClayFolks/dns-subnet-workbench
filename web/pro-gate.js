@@ -178,10 +178,8 @@
     injectCss(doc);
     var freeLabel = opts.freeLabel || 'Free Tier · ~25% features';
     var buyAll = opts.buyAllUrl || 'https://payhip.com/b/DQT94';
-    var buyApp = opts.buyAppUrl || 'https://payhip.com/b/re87N'; // $4.99 JSON Tree Inspector Pro license on Payhip
-    var buyKofi = opts.buyKofiUrl || 'https://ko-fi.com/s/04458d82c0'; // $4.99 JSON Tree Inspector Pro license on Ko-fi
-    var buyBundle = opts.buyBundleUrl || 'https://payhip.com/b/kYZSI'; // $24.99 ClayFolks Bundle 3 (9 Pro apps & kits)
-    var buyBundleKofi = opts.buyBundleKofiUrl || 'https://ko-fi.com/s/345e9e7b12'; // $24.99 ClayFolks Bundle 3 on Ko-fi
+    var buyApp = opts.buyAppUrl || 'https://payhip.com/clayfolks'; // $4.99 DNS, Subnet & Firewall Workbench Pro license on Payhip
+    var buyKofi = opts.buyKofiUrl || 'https://ko-fi.com/clayfolks/shop'; // $4.99 DNS, Subnet & Firewall Workbench Pro license on Ko-fi
     var lastFocus = null;
 
     var badge = doc.createElement('button');
@@ -202,8 +200,6 @@
         '<div class="cfp-plans">' +
           '<a class="cfp-plan cfp-best" data-cfp="buy-app" target="_blank" rel="noopener noreferrer" href="' + esc(buyApp) + '"><strong>$4.99</strong><span>' + esc(ctl.app.name) + ' Pro license · Payhip</span></a>' +
           '<a class="cfp-plan cfp-best" data-cfp="buy-kofi" target="_blank" rel="noopener noreferrer" href="' + esc(buyKofi) + '"><strong>$4.99</strong><span>' + esc(ctl.app.name) + ' Pro license · Ko-fi</span></a>' +
-          '<a class="cfp-plan" data-cfp="buy-bundle" target="_blank" rel="noopener noreferrer" href="' + esc(buyBundle) + '"><strong>$24.99</strong><span>Bundle 3 · 9 Pro apps &amp; kits · Payhip</span></a>' +
-          '<a class="cfp-plan" data-cfp="buy-bundle-kofi" target="_blank" rel="noopener noreferrer" href="' + esc(buyBundleKofi) + '"><strong>$24.99</strong><span>Bundle 3 · 9 Pro apps &amp; kits · Ko-fi</span></a>' +
           '<a class="cfp-plan" data-cfp="buy-all" target="_blank" rel="noopener noreferrer" href="' + esc(buyAll) + '"><strong>$29.99</strong><span>All-Access Pass · all ClayFolks apps</span></a>' +
         '</div>' +
         '<form data-cfp="form" novalidate>' +
@@ -230,7 +226,7 @@
       badge.setAttribute('aria-label', s.unlocked ? 'Pro Unlocked. Open license details' : freeLabel + '. Unlock Pro');
       q('[data-cfp="status"]').textContent = s.unlocked
         ? (s.via === 'all' ? 'Pro is unlocked with your All-Access Pass.' : 'Pro is unlocked for ' + ctl.app.name + '.')
-        : 'Enter the license key from your purchase. A Bundle 3 or All-Access Pass key also unlocks Pro here.';
+        : 'Enter the license key from your purchase. An All-Access Pass (CF-ALL-...) key also unlocks Pro here.';
       return s;
     }
 
@@ -389,10 +385,8 @@
     "slug": "json-tree-inspector",
     "code": "JTI",
     "appName": "JSON Tree Inspector",
-    "buyAppUrl": "https://payhip.com/b/re87N",
-    "buyKofiUrl": "https://ko-fi.com/s/04458d82c0",
-    "buyBundleUrl": "https://payhip.com/b/kYZSI",
-    "buyBundleKofiUrl": "https://ko-fi.com/s/345e9e7b12",
+    "buyAppUrl": "https://payhip.com/clayfolks",
+    "buyKofiUrl": "https://ko-fi.com/clayfolks/shop",
     "buyAllUrl": "https://payhip.com/b/DQT94"
 };
   root.ClayFolksProConfig = CONFIG;

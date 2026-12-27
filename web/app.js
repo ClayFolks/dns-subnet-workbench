@@ -70,8 +70,9 @@
     app: 'dns-subnet-workbench',
     mount: '#pro-slot',
     freeLabel: 'Free · CIDR & Basic DNS',
-    buyUrl: 'https://payhip.com/clayfolks',
-    buyAllUrl: 'https://payhip.com/clayfolks',
+    buyAppUrl: 'https://payhip.com/clayfolks',
+    buyKofiUrl: 'https://ko-fi.com/clayfolks/shop',
+    buyAllUrl: 'https://payhip.com/b/DQT94',
     onChange: function (st) {
       document.body.classList.toggle('pro-unlocked', !!st.unlocked);
       syncProBanners();
@@ -165,7 +166,7 @@
       ['Usable Host Range', res.firstUsable + ' – ' + res.lastUsable, true],
       ['Usable Hosts', res.usableHosts.toLocaleString(), false],
       ['Total Addresses', res.totalAddresses.toLocaleString(), false],
-      ['Classification', res.scope + ' (' + res.rfc + ')', false],
+      ['Classification', res.scope.indexOf(res.rfc) !== -1 ? res.scope : (res.scope + ' (' + res.rfc + ')'), false],
       ['Legacy Class', res.ipClass, false]
     ] : [
       ['Canonical IPv6 CIDR', res.cidr, true],
