@@ -1,0 +1,11 @@
+# Made by Farbod Yekta.
+[package]
+name = "dns_subnet_workbench"
+version = "1.0.0"
+edition = "2021"
+description = "Fast IPv4 CIDR math, VLSM subnet allocation, and firewall rule overlap/shadowing engine."
+license = "MIT"
+
+[lib]
+name = "dns_subnet_workbench"
+path = "src/lib.rs"

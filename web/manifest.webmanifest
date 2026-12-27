@@ -1,0 +1,41 @@
+{
+  "name": "DNS, Subnet & Firewall Workbench",
+  "short_name": "DNS & Subnet Lab",
+  "description": "Offline IPv4/IPv6 CIDR & VLSM subnet splitter, VLAN topology planner, firewall rule conflict & shadowing analyzer, packet tracer, and DNS/SPF/DMARC/DKIM validator. Made by Farbod Yekta.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0b111c",
+  "theme_color": "#0b111c",
+  "categories": [
+    "developer",
+    "utilities",
+    "productivity"
+  ],
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

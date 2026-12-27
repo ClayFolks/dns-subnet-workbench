@@ -1,0 +1,30 @@
+{
+  "expo": {
+    "name": "DNS, Subnet & Firewall Workbench",
+    "slug": "dns-subnet-workbench",
+    "version": "1.0.0",
+    "description": "Offline IPv4/IPv6 CIDR & VLSM subnet splitter, VLAN topology planner, firewall rule conflict analyzer, packet tracer, and DNS/SPF/DMARC/DKIM validator. Made by Farbod Yekta.",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "dark",
+    "splash": {
+      "image": "./assets/icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#0b111c"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.clayfolks.dnssubnetworkbench"
+    },
+    "android": {
+      "package": "com.clayfolks.dnssubnetworkbench",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/icon.png",
+        "backgroundColor": "#0b111c"
+      }
+    },
+    "web": {
+      "favicon": "./assets/icon.png"
+    }
+  }
+}

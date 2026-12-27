@@ -1,0 +1,14 @@
+{
+  "name": "dns-subnet-workbench",
+  "version": "1.0.0",
+  "description": "Offline IPv4/IPv6 CIDR & VLSM subnet splitter, VLAN topology planner, firewall rule conflict analyzer, packet tracer, and DNS/SPF/DMARC/DKIM validator.",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test tests/core.test.mjs",
+    "test:all": "node --test tests/core.test.mjs && (cd rust && cargo test) && (cd go && go test ./...)"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ClayFolks/dns-subnet-workbench.git"
+  }
+}

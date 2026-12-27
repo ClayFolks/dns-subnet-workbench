@@ -1,0 +1,50 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "DNS, Subnet & Firewall Workbench REST API",
+    "version": "1.0.0",
+    "description": "Local Go REST API for IPv4 CIDR calculations, firewall packet tracing, and DNS record validation."
+  },
+  "paths": {
+    "/api/v1/health": {
+      "get": {
+        "summary": "Service health check",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v1/subnet": {
+      "post": {
+        "summary": "Calculate IPv4 CIDR subnet breakdown",
+        "responses": {
+          "200": {
+            "description": "Subnet details"
+          }
+        }
+      }
+    },
+    "/api/v1/firewall/trace": {
+      "post": {
+        "summary": "Trace packet against ordered firewall rules",
+        "responses": {
+          "200": {
+            "description": "Trace verdict"
+          }
+        }
+      }
+    },
+    "/api/v1/dns/validate": {
+      "post": {
+        "summary": "Validate DNS zone records",
+        "responses": {
+          "200": {
+            "description": "Validation findings"
+          }
+        }
+      }
+    }
+  }
+}
