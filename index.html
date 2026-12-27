@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<!-- Made by Farbod Yekta. -->
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DNS, Subnet &amp; Firewall Workbench — ClayFolks</title>
+  <meta name="description" content="Offline-first IPv4/IPv6 CIDR &amp; VLSM calculator, VLAN topology planner, firewall rule conflict analyzer, packet tracer, and DNS/SPF/DMARC/DKIM validator.">
+  <meta name="theme-color" content="#0b111c">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/svg+xml" href="icons/icon.svg">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <div class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 28 28" width="24" height="24" fill="none">
+          <rect x="2" y="2" width="24" height="24" rx="6" fill="#172338" stroke="#38bdf8" stroke-width="1.6"/>
+          <circle cx="8.5" cy="9" r="2.2" fill="#38bdf8"/>
+          <circle cx="19.5" cy="9" r="2.2" fill="#34d399"/>
+          <circle cx="14" cy="19" r="2.4" fill="#fbbf24"/>
+          <path d="M10.4 10.2L13 16.8M17.6 10.2L15 16.8M10.7 9H17.3" stroke="#94a3b8" stroke-width="1.4" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="brand-text">
+        <h1>DNS, Subnet &amp; Firewall Workbench</h1>
+        <span class="brand-sub">Offline Network Engineering Suite · IPv4/IPv6 · VLSM · VLAN · ACL · DNS</span>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <label class="preset-wrap">
+        <span class="sr-only">Load preset</span>
+        <select id="preset-select" title="Load sample network topology">
+          <option value="enterpriseCampus">Preset: Enterprise Campus</option>
+          <option value="homelabProxmox">Preset: Homelab Proxmox</option>
+          <option value="brokenDnsAudit">Preset: Broken Audit Stress Case</option>
+        </select>
+      </label>
+      <button id="btn-workspaces" class="btn btn-ghost btn-sm" type="button" title="Saved Workspaces (Pro)">Workspaces <span class="pro-tag">PRO</span></button>
+      <button id="btn-theme" class="btn btn-ghost btn-sm" type="button" title="Toggle Light/Dark theme" aria-label="Toggle theme">Light</button>
+      <button id="btn-shortcuts" class="btn btn-ghost btn-sm" type="button" title="Keyboard shortcuts (?)">?</button>
+      <div id="pro-slot"></div>
+    </div>
+  </header>
+
+  <nav class="tabbar" role="tablist" aria-label="Workbench modules">
+    <button class="tab active" role="tab" aria-selected="true" data-tab="cidr"><span class="kbd">1</span> CIDR &amp; VLSM</button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="vlan"><span class="kbd">2</span> VLAN Planner <span class="pro-tag">PRO</span></button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="firewall"><span class="kbd">3</span> Firewall &amp; Trace <span class="pro-tag">PRO</span></button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="dns"><span class="kbd">4</span> DNS &amp; Email Auth</button>
+  </nav>
+
+  <main class="workspace">
+    <!-- ==================== TAB 1: CIDR & VLSM ==================== -->
+    <section id="panel-cidr" class="panel active" role="tabpanel">
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h2>IPv4 &amp; IPv6 CIDR Calculator</h2>
+            <p class="muted">Enter any IPv4 CIDR (e.g. <code>10.20.4.55/24</code> or <code>192.168.1.0/255.255.255.192</code>) or IPv6 CIDR (e.g. <code>2001:db8:20::10/48</code>).</p>
+          </div>
+          <div class="quick-chips">
+            <button type="button" class="chip" data-cidr="10.20.0.0/16">10.20.0.0/16</button>
+            <button type="button" class="chip" data-cidr="192.168.10.42/26">192.168.10.42/26</button>
+            <button type="button" class="chip" data-cidr="100.64.0.0/10">CGNAT /10</button>
+            <button type="button" class="chip" data-cidr="2001:db8:abcd::1/48">IPv6 /48</button>
+            <button type="button" class="chip" data-cidr="fd12:3456:789a::/64">ULA /64</button>
+          </div>
+        </div>
+        <div class="input-row">
+          <input id="cidr-input" class="mono-input" type="text" value="10.20.0.0/16" spellcheck="false" autocomplete="off" aria-label="CIDR address">
+          <button id="btn-calc-cidr" class="btn btn-primary" type="button">Calculate</button>
+          <button id="btn-copy-cidr" class="btn btn-ghost" type="button">Copy JSON</button>
+        </div>
+        <div id="cidr-error" class="alert alert-error hidden"></div>
+        <div id="cidr-result" class="kv-grid"></div>
+        <div id="cidr-binary" class="binary-box"></div>
+      </div>
+
+      <div class="two-col">
+        <!-- VLSM Splitter (Pro) -->
+        <div class="card pro-section" data-pro-feature="VLSM Variable-Length Subnet Splitter">
+          <div class="card-head">
+            <div>
+              <h2>VLSM Subnet Splitter <span class="pro-tag">PRO</span></h2>
+              <p class="muted">Allocate variable-length subnets largest-first, track utilization, and expose exact unallocated gap CIDRs.</p>
+            </div>
+            <div class="btn-group">
+              <button id="btn-vlsm-add" class="btn btn-ghost btn-sm" type="button">+ Add Row</button>
+              <button id="btn-vlsm-run" class="btn btn-primary btn-sm" type="button">Split Block</button>
+            </div>
+          </div>
+          <div class="input-row compact">
+            <label class="field-inline"><span>Parent Block</span><input id="vlsm-parent" class="mono-input" type="text" value="10.20.0.0/16"></label>
+            <button id="btn-vlsm-export-csv" class="btn btn-ghost btn-sm" type="button">Export CSV</button>
+            <button id="btn-vlsm-export-md" class="btn btn-ghost btn-sm" type="button">Copy MD</button>
+          </div>
+          <div id="vlsm-rows" class="edit-list"></div>
+          <div id="vlsm-output"></div>
+        </div>
+
+        <!-- CIDR Summarizer / Supernetter (Pro) -->
+        <div class="card pro-section" data-pro-feature="CIDR Supernet & Route Summarizer">
+          <div class="card-head">
+            <div>
+              <h2>Route Summarizer &amp; Supernetter <span class="pro-tag">PRO</span></h2>
+              <p class="muted">Merge contiguous or overlapping IPv4 blocks into minimal BGP/route-table CIDRs plus single enclosing supernet.</p>
+            </div>
+            <button id="btn-summarize" class="btn btn-primary btn-sm" type="button">Summarize</button>
+          </div>
+          <textarea id="supernet-input" class="mono-area" rows="6" spellcheck="false" aria-label="CIDR blocks one per line">10.20.0.0/24
+10.20.1.0/24
+10.20.2.0/24
+10.20.3.0/24
+10.20.8.0/25
+10.20.8.128/25</textarea>
+          <div id="supernet-output" class="result-box"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: VLAN PLANNER (PRO) ==================== -->
+    <section id="panel-vlan" class="panel" role="tabpanel">
+      <div class="card pro-section" data-pro-feature="VLAN & Address Plan Designer">
+        <div class="card-head">
+          <div>
+            <h2>VLAN &amp; Address Plan Designer <span class="pro-tag">PRO</span></h2>
+            <p class="muted">Design multi-VLAN topologies with automatic CIDR overlap detection, gateway &amp; DHCP bounds checks, and IaC exports.</p>
+          </div>
+          <div class="btn-group">
+            <button id="btn-vlan-add" class="btn btn-primary btn-sm" type="button">+ Add VLAN</button>
+            <button id="btn-vlan-validate" class="btn btn-ghost btn-sm" type="button">Validate</button>
+          </div>
+        </div>
+        <div id="vlan-summary" class="stat-strip"></div>
+        <div class="table-wrap">
+          <table class="data-table" id="vlan-table">
+            <thead>
+              <tr>
+                <th>VLAN ID</th>
+                <th>Name</th>
+                <th>CIDR Block</th>
+                <th>Gateway</th>
+                <th>DHCP Pool</th>
+                <th>Trust Zone</th>
+                <th>Notes</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="vlan-tbody"></tbody>
+          </table>
+        </div>
+        <div id="vlan-findings" class="findings-list"></div>
+        <div class="export-bar">
+          <span class="muted">Export topology:</span>
+          <button class="btn btn-ghost btn-sm" data-vlan-export="markdown" type="button">Markdown</button>
+          <button class="btn btn-ghost btn-sm" data-vlan-export="csv" type="button">CSV</button>
+          <button class="btn btn-ghost btn-sm" data-vlan-export="json" type="button">JSON</button>
+          <button class="btn btn-ghost btn-sm" data-vlan-export="cisco" type="button">Cisco IOS</button>
+          <button class="btn btn-ghost btn-sm" data-vlan-export="pfsense" type="button">pfSense</button>
+          <button class="btn btn-ghost btn-sm" data-vlan-export="terraform" type="button">Terraform</button>
+        </div>
+        <pre id="vlan-export-preview" class="code-preview hidden"></pre>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: FIREWALL & PACKET TRACE (PRO) ==================== -->
+    <section id="panel-firewall" class="panel" role="tabpanel">
+      <div class="card pro-section" data-pro-feature="Firewall Rule Conflict & Shadowing Analyzer">
+        <div class="card-head">
+          <div>
+            <h2>Firewall Rule Conflict &amp; Shadowing Analyzer <span class="pro-tag">PRO</span></h2>
+            <p class="muted">Rules evaluate top-to-bottom (first match wins, implicit deny at end). Automatically flags shadowed rules, redundancies, and <code>0.0.0.0/0</code> sensitive port exposures.</p>
+          </div>
+          <div class="btn-group">
+            <button id="btn-fw-add" class="btn btn-primary btn-sm" type="button">+ Add Rule</button>
+            <button id="btn-fw-export" class="btn btn-ghost btn-sm" type="button">Export JSON</button>
+          </div>
+        </div>
+        <div id="fw-summary" class="stat-strip"></div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Name</th>
+                <th>Action</th>
+                <th>Dir</th>
+                <th>Proto</th>
+                <th>Source CIDR</th>
+                <th>Dest CIDR</th>
+                <th>Ports</th>
+                <th>Order</th>
+              </tr>
+            </thead>
+            <tbody id="fw-tbody"></tbody>
+          </table>
+        </div>
+        <div id="fw-findings" class="findings-list"></div>
+      </div>
+
+      <div class="card pro-section" data-pro-feature="Interactive Firewall Packet Tracer">
+        <div class="card-head">
+          <div>
+            <h2>Interactive Packet Trace Simulator <span class="pro-tag">PRO</span></h2>
+            <p class="muted">Test any packet against the ordered ruleset above to see which exact rule matches and why earlier rules skipped it.</p>
+          </div>
+          <button id="btn-trace-run" class="btn btn-primary btn-sm" type="button">Trace Packet</button>
+        </div>
+        <div class="trace-grid">
+          <label><span>Source IP</span><input id="trace-src" class="mono-input" type="text" value="10.20.4.22"></label>
+          <label><span>Destination IP</span><input id="trace-dst" class="mono-input" type="text" value="10.20.8.15"></label>
+          <label><span>Protocol</span>
+            <select id="trace-proto">
+              <option value="tcp">TCP</option>
+              <option value="udp">UDP</option>
+              <option value="icmp">ICMP</option>
+            </select>
+          </label>
+          <label><span>Dest Port</span><input id="trace-port" class="mono-input" type="number" min="0" max="65535" value="5432"></label>
+          <label><span>Direction</span>
+            <select id="trace-dir">
+              <option value="inbound">Inbound</option>
+              <option value="outbound">Outbound</option>
+            </select>
+          </label>
+        </div>
+        <div id="trace-result" class="trace-output"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: DNS & EMAIL AUTH ==================== -->
+    <section id="panel-dns" class="panel" role="tabpanel">
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h2>DNS Zone &amp; Email Auth Validator</h2>
+            <p class="muted">Free: basic syntax validation up to 5 records. Pro: unlimited records, SPF 10-lookup &amp; DMARC/DKIM deep audit, BIND &amp; Terraform export.</p>
+          </div>
+          <div class="btn-group">
+            <label class="field-inline"><span>Origin</span><input id="dns-origin" class="mono-input" type="text" value="corp-net.example"></label>
+            <button id="btn-dns-add" class="btn btn-primary btn-sm" type="button">+ Add Record</button>
+          </div>
+        </div>
+        <div id="dns-summary" class="stat-strip"></div>
+        <div id="dns-free-notice" class="alert alert-info hidden"></div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>TTL</th>
+                <th>Type</th>
+                <th>Value / Target</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="dns-tbody"></tbody>
+          </table>
+        </div>
+        <div id="dns-findings" class="findings-list"></div>
+        <div class="export-bar">
+          <span class="muted">Export zone <span class="pro-tag">PRO</span>:</span>
+          <button class="btn btn-ghost btn-sm" data-dns-export="bind" type="button">BIND Zone File</button>
+          <button class="btn btn-ghost btn-sm" data-dns-export="terraform" type="button">Terraform Route53</button>
+          <button class="btn btn-ghost btn-sm" data-dns-export="json" type="button">JSON</button>
+        </div>
+        <pre id="dns-export-preview" class="code-preview hidden"></pre>
+      </div>
+    </section>
+  </main>
+
+  <!-- Saved Workspaces Drawer Modal -->
+  <div id="modal-workspaces" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="ws-title">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="ws-title">Saved Workspaces</h3>
+        <button class="btn btn-ghost btn-sm" data-close-modal="modal-workspaces" type="button">Close</button>
+      </div>
+      <div class="input-row">
+        <input id="ws-name" class="mono-input" type="text" placeholder="e.g. Prod AWS VPC us-east-1">
+        <button id="btn-ws-save" class="btn btn-primary btn-sm" type="button">Save Current</button>
+      </div>
+      <div id="ws-list" class="ws-list"></div>
+    </div>
+  </div>
+
+  <!-- Keyboard Shortcuts Modal -->
+  <div id="modal-shortcuts" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="sc-title">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="sc-title">Keyboard Shortcuts</h3>
+        <button class="btn btn-ghost btn-sm" data-close-modal="modal-shortcuts" type="button">Close</button>
+      </div>
+      <ul class="shortcut-list">
+        <li><kbd>1</kbd> – <kbd>4</kbd> Switch between CIDR, VLAN, Firewall, and DNS modules</li>
+        <li><kbd>?</kbd> Toggle this shortcuts reference</li>
+        <li><kbd>Esc</kbd> Close open dialogs</li>
+      </ul>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <span>Copyright (c) 2026 ClayFolks · 100% client-side &amp; offline · Zero telemetry</span>
+    <span><a href="https://github.com/ClayFolks/dns-subnet-workbench" target="_blank" rel="noopener">Source on GitHub</a> · <a href="https://clayfolks.github.io/steady-pages-studio/" target="_blank" rel="noopener">All ClayFolks Apps</a></span>
+  </footer>
+
+  <script src="license-core.js"></script>
+  <script src="pro-gate.js"></script>
+  <script src="core.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
