@@ -70,8 +70,8 @@
     app: 'dns-subnet-workbench',
     mount: '#pro-slot',
     freeLabel: 'Free · CIDR & Basic DNS',
-    buyAppUrl: 'https://payhip.com/clayfolks',
-    buyKofiUrl: 'https://ko-fi.com/clayfolks/shop',
+    buyAppUrl: 'https://payhip.com/b/3w74X',
+    buyKofiUrl: 'https://ko-fi.com/s/eb9a4e33e1',
     buyAllUrl: 'https://payhip.com/b/DQT94',
     onChange: function (st) {
       document.body.classList.toggle('pro-unlocked', !!st.unlocked);

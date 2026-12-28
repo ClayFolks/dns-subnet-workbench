@@ -178,8 +178,8 @@
     injectCss(doc);
     var freeLabel = opts.freeLabel || 'Free Tier · ~25% features';
     var buyAll = opts.buyAllUrl || 'https://payhip.com/b/DQT94';
-    var buyApp = opts.buyAppUrl || 'https://payhip.com/clayfolks'; // $4.99 DNS, Subnet & Firewall Workbench Pro license on Payhip
-    var buyKofi = opts.buyKofiUrl || 'https://ko-fi.com/clayfolks/shop'; // $4.99 DNS, Subnet & Firewall Workbench Pro license on Ko-fi
+    var buyApp = opts.buyAppUrl || 'https://payhip.com/b/3w74X'; // $4.99 DNS, Subnet & Firewall Workbench Pro license on Payhip
+    var buyKofi = opts.buyKofiUrl || 'https://ko-fi.com/s/eb9a4e33e1'; // $4.99 DNS, Subnet & Firewall Workbench Pro license on Ko-fi
     var lastFocus = null;
 
     var badge = doc.createElement('button');
@@ -385,8 +385,8 @@
     "slug": "json-tree-inspector",
     "code": "JTI",
     "appName": "JSON Tree Inspector",
-    "buyAppUrl": "https://payhip.com/clayfolks",
-    "buyKofiUrl": "https://ko-fi.com/clayfolks/shop",
+    "buyAppUrl": "https://payhip.com/b/3w74X",
+    "buyKofiUrl": "https://ko-fi.com/s/eb9a4e33e1",
     "buyAllUrl": "https://payhip.com/b/DQT94"
 };
   root.ClayFolksProConfig = CONFIG;

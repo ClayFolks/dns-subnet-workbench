@@ -4,6 +4,8 @@ An offline-first network engineering workbench for sysadmins, cloud architects, 
 
 **Live app:** https://clayfolks.github.io/dns-subnet-workbench/
 
+**Unlock Pro — $4.99 one-time:** [Buy on Payhip ($4.99)](https://payhip.com/b/3w74X) · [Buy on Ko-fi ($4.99)](https://ko-fi.com/s/eb9a4e33e1)
+
 ## Languages and tech stack
 
 | Component | Languages & Technologies |
